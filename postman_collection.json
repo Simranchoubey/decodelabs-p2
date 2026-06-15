@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "description": "A collection for testing the Student Management API built with Node.js and Express.js.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Returns a list of all students. Expected status: 200 OK"
+      },
+      "response": []
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/1",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "1"]
+        },
+        "description": "Returns a single student by ID. Expected status: 200 OK if found, 404 if not found."
+      },
+      "response": []
+    },
+    {
+      "name": "Get Student by ID (Not Found)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "999"]
+        },
+        "description": "Tests the 404 Not Found response for a non-existent student ID."
+      },
+      "response": []
+    },
+    {
+      "name": "Add New Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Emily Davis\",\n  \"email\": \"emily@example.com\",\n  \"course\": \"Mechanical Engineering\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Creates a new student. Expected status: 201 Created"
+      },
+      "response": []
+    },
+    {
+      "name": "Add New Student (Validation Error)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"\",\n  \"email\": \"\",\n  \"course\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students",
+          "host": ["{{baseUrl}}"],
+          "path": ["students"]
+        },
+        "description": "Tests validation errors when required fields are empty. Expected status: 400 Bad Request"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Jane Smith Updated\",\n  \"email\": \"jane.updated@example.com\",\n  \"course\": \"Software Engineering\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/2",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "2"]
+        },
+        "description": "Updates an existing student's details. Expected status: 200 OK"
+      },
+      "response": []
+    },
+    {
+      "name": "Update Student (Not Found)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"course\": \"Test Course\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "999"]
+        },
+        "description": "Tests the 404 response when updating a non-existent student."
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/4",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "4"]
+        },
+        "description": "Deletes a student by ID. Expected status: 200 OK"
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Student (Not Found)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/students/999",
+          "host": ["{{baseUrl}}"],
+          "path": ["students", "999"]
+        },
+        "description": "Tests the 404 response when deleting a non-existent student."
+      },
+      "response": []
+    }
+  ]
+}
